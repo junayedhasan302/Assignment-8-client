@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+export const instant = false;
+
 const events = [
   {
     id: "1",
@@ -83,6 +85,7 @@ const events = [
 
 export default async function EventDetailsPage({ params }) {
   const { id } = await params;
+
   const event = events.find((item) => item.id === id);
 
   if (!event) {
@@ -91,9 +94,11 @@ export default async function EventDetailsPage({ params }) {
         <h1 className="text-3xl font-extrabold text-[#172B4D] dark:text-white">
           Event Not Found
         </h1>
+
         <p className="mt-3 text-[#667085] dark:text-[#B8C4D6]">
           Sorry, the event you are looking for does not exist.
         </p>
+
         <Link
           href="/upcoming-events"
           className="mt-6 rounded-lg bg-[#172B4D] px-6 py-3 text-sm font-bold text-white"
@@ -139,6 +144,7 @@ export default async function EventDetailsPage({ params }) {
                 <p className="text-xs font-bold uppercase tracking-wider text-[#98A2B3]">
                   Date
                 </p>
+
                 <p className="mt-2 font-semibold text-[#172B4D] dark:text-white">
                   {event.date}
                 </p>
@@ -148,6 +154,7 @@ export default async function EventDetailsPage({ params }) {
                 <p className="text-xs font-bold uppercase tracking-wider text-[#98A2B3]">
                   Time
                 </p>
+
                 <p className="mt-2 font-semibold text-[#172B4D] dark:text-white">
                   {event.time}
                 </p>
@@ -157,6 +164,7 @@ export default async function EventDetailsPage({ params }) {
                 <p className="text-xs font-bold uppercase tracking-wider text-[#98A2B3]">
                   Location
                 </p>
+
                 <p className="mt-2 font-semibold text-[#172B4D] dark:text-white">
                   {event.location}
                 </p>
@@ -166,6 +174,7 @@ export default async function EventDetailsPage({ params }) {
                 <p className="text-xs font-bold uppercase tracking-wider text-[#98A2B3]">
                   Organized By
                 </p>
+
                 <p className="mt-2 font-semibold text-[#172B4D] dark:text-white">
                   {event.organizer}
                 </p>
@@ -180,6 +189,7 @@ export default async function EventDetailsPage({ params }) {
               >
                 Join This Event (Coming Soon)
               </button>
+
               <p className="mt-3 text-xs text-[#98A2B3]">
                 Event registration will be available after authentication is
                 connected.

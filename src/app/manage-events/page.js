@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 export default function ManageEventsPage() {
@@ -35,6 +35,20 @@ export default function ManageEventsPage() {
   ]);
 
   const [deleteId, setDeleteId] = useState(null);
+  const [today, setToday] = useState(null);
+
+  // Get Today's Date After Component Mounts
+  useEffect(() => {
+    const currentDate = new Date();
+
+    const formattedDate = new Date(
+      currentDate.getFullYear(),
+      currentDate.getMonth(),
+      currentDate.getDate(),
+    );
+
+    setToday(formattedDate);
+  }, []);
 
   // Delete Event
   const handleDelete = (id) => {
@@ -44,13 +58,13 @@ export default function ManageEventsPage() {
 
   // Event Status
   const getEventStatus = (date) => {
-    const today = new Date();
+    if (!today) {
+      return "Upcoming";
+    }
+
     const eventDate = new Date(`${date}T00:00:00`);
 
-    return eventDate <
-      new Date(today.getFullYear(), today.getMonth(), today.getDate())
-      ? "Completed"
-      : "Upcoming";
+    return eventDate < today ? "Completed" : "Upcoming";
   };
 
   return (
