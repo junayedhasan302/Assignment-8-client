@@ -1,26 +1,67 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useSession } from "@/lib/auth-client";
 
 export default function ProfilePage() {
+  const { data: session, isPending } = useSession();
+
+  const authUser = session?.user;
+
   const [isEditing, setIsEditing] = useState(false);
+  const [editName, setEditName] = useState("");
+  const [updatedName, setUpdatedName] = useState("");
 
-  // Temporary sample user data
-  const [user, setUser] = useState({
-    name: "Junayed Hasan",
-    email: "junayed@example.com",
-    photoURL: "https://i.pravatar.cc/300",
-    joinedEvents: 3,
-    createdEvents: 2,
-  });
+  // Get the real user information
+  const user = {
+    name: updatedName || authUser?.name || "User",
+    email: authUser?.email || "",
+    photoURL: authUser?.image || "https://i.pravatar.cc/300",
+    joinedEvents: 0,
+    createdEvents: 0,
+  };
 
-  const [editName, setEditName] = useState(user.name);
+  // Update edit input when user information loads
+  useEffect(() => {
+    if (authUser?.name) {
+      setEditName(authUser.name);
+    }
+  }, [authUser?.name]);
 
   const handleSave = () => {
-    setUser({ ...user, name: editName });
+    setUpdatedName(editName.trim());
     setIsEditing(false);
   };
+
+  // Loading State
+  if (isPending) {
+    return (
+      <section className="flex min-h-screen items-center justify-center bg-[#F7F5F0] dark:bg-[#101D32]">
+        <p className="font-semibold text-[#172B4D] dark:text-white">
+          Loading Profile...
+        </p>
+      </section>
+    );
+  }
+
+  // Not Logged In
+  if (!authUser) {
+    return (
+      <section className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#F7F5F0] px-5 dark:bg-[#101D32]">
+        <h1 className="text-2xl font-extrabold text-[#172B4D] dark:text-white">
+          Please Login First
+        </h1>
+
+        <Link
+          href="/login"
+          className="rounded-lg bg-[#B94B55] px-6 py-3 text-sm font-bold text-white"
+        >
+          Go to Login
+        </Link>
+      </section>
+    );
+  }
 
   return (
     <section className="min-h-screen bg-[#F7F5F0] px-5 py-16 dark:bg-[#101D32]">

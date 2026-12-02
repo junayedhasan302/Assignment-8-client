@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 export default function CreateEventPage() {
   const [eventDate, setEventDate] = useState("");
   const [dateError, setDateError] = useState("");
+  const [localToday, setLocalToday] = useState("");
 
   const categories = [
     "Environment",
@@ -20,13 +21,18 @@ export default function CreateEventPage() {
     "Social Awareness",
   ];
 
-  // Get today's date in YYYY-MM-DD format
-  const today = new Date();
-  const localToday = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000,
-  )
-    .toISOString()
-    .split("T")[0];
+  // Get today's date after component mounts
+  useEffect(() => {
+    const today = new Date();
+
+    const formattedDate = new Date(
+      today.getTime() - today.getTimezoneOffset() * 60000,
+    )
+      .toISOString()
+      .split("T")[0];
+
+    setLocalToday(formattedDate);
+  }, []);
 
   // Validate event date
   const handleDateChange = (e) => {

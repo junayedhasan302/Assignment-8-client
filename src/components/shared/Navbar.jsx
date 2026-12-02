@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { signOut, useSession } from "@/lib/auth-client";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -16,12 +18,14 @@ const privateLinks = [
 ];
 
 export default function Navbar() {
+  const router = useRouter();
+
+  const { data: session, isPending } = useSession();
+  const user = session?.user;
+
   const [theme, setTheme] = useState("light");
   const [mobileMenu, setMobileMenu] = useState(false);
   const [profileMenu, setProfileMenu] = useState(false);
-
-  // Temporary login state for UI testing
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
 
   // Load saved theme
   useEffect(() => {
@@ -41,12 +45,24 @@ export default function Navbar() {
     localStorage.setItem("pashe-daran-theme", newTheme);
   };
 
-  // Temporary logout
-  const handleLogout = () => {
-    setIsLoggedIn(false);
-    setProfileMenu(false);
-    setMobileMenu(false);
+  // Real Logout
+  const handleLogout = async () => {
+    try {
+      await signOut();
+
+      setProfileMenu(false);
+      setMobileMenu(false);
+
+      router.push("/login");
+      router.refresh();
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
   };
+
+  const userName = user?.name || "User";
+  const userEmail = user?.email || "";
+  const userImage = user?.image || "https://i.pravatar.cc/100";
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#E6E1D8] bg-[#F7F5F0]/95 backdrop-blur-md dark:border-[#344966] dark:bg-[#101D32]/95">
@@ -88,73 +104,74 @@ export default function Navbar() {
             {theme === "light" ? "☾" : "☀"}
           </button>
 
-          {/* Logged In User */}
-          {isLoggedIn ? (
-            <div className="relative hidden md:block">
-              <button
-                onClick={() => setProfileMenu(!profileMenu)}
-                aria-expanded={profileMenu}
-                className="flex items-center gap-2 rounded-full border border-[#E6E1D8] py-1 pl-1 pr-3 transition hover:bg-[#E6E1D8] dark:border-[#344966] dark:hover:bg-[#203653]"
+          {/* Authentication Actions */}
+          {!isPending &&
+            (user ? (
+              <div className="relative hidden md:block">
+                <button
+                  onClick={() => setProfileMenu(!profileMenu)}
+                  aria-expanded={profileMenu}
+                  className="flex items-center gap-2 rounded-full border border-[#E6E1D8] py-1 pl-1 pr-3 transition hover:bg-[#E6E1D8] dark:border-[#344966] dark:hover:bg-[#203653]"
+                >
+                  <img
+                    src={userImage}
+                    alt="User profile"
+                    className="h-10 w-10 rounded-full object-cover"
+                  />
+
+                  <span className="text-sm font-bold text-[#172B4D] dark:text-white">
+                    {userName}
+                  </span>
+
+                  <span className="text-xs text-[#172B4D] dark:text-white">
+                    {profileMenu ? "▲" : "▼"}
+                  </span>
+                </button>
+
+                {/* Profile Dropdown */}
+                {profileMenu && (
+                  <div className="absolute right-0 top-full mt-3 w-60 overflow-hidden rounded-xl border border-[#E6E1D8] bg-white py-2 shadow-xl dark:border-[#344966] dark:bg-[#172B4D]">
+                    <div className="border-b border-[#E6E1D8] px-4 py-3 dark:border-[#344966]">
+                      <p className="text-sm font-bold text-[#172B4D] dark:text-white">
+                        {userName}
+                      </p>
+
+                      <p className="mt-1 text-xs text-gray-500 dark:text-gray-300">
+                        {userEmail}
+                      </p>
+                    </div>
+
+                    {privateLinks.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setProfileMenu(false)}
+                        className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-[#172B4D] transition hover:bg-[#F7F5F0] dark:text-white dark:hover:bg-[#203653]"
+                      >
+                        <span>{link.icon}</span>
+                        {link.name}
+                      </Link>
+                    ))}
+
+                    <div className="mt-1 border-t border-[#E6E1D8] pt-2 dark:border-[#344966]">
+                      <button
+                        onClick={handleLogout}
+                        className="w-full px-4 py-3 text-left text-sm font-bold text-[#B94B55] transition hover:bg-[#F7F5F0] dark:hover:bg-[#203653]"
+                      >
+                        ↪ Logout
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="hidden rounded-lg bg-[#B94B55] px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#a63e48] sm:inline-flex"
               >
-                <img
-                  src="https://i.pravatar.cc/100"
-                  alt="User profile"
-                  className="h-10 w-10 rounded-full object-cover"
-                />
-
-                <span className="text-sm font-bold text-[#172B4D] dark:text-white">
-                  Junayed Hasan
-                </span>
-
-                <span className="text-xs text-[#172B4D] dark:text-white">
-                  {profileMenu ? "▲" : "▼"}
-                </span>
-              </button>
-
-              {/* Profile Dropdown */}
-              {profileMenu && (
-                <div className="absolute right-0 top-full mt-3 w-60 overflow-hidden rounded-xl border border-[#E6E1D8] bg-white py-2 shadow-xl dark:border-[#344966] dark:bg-[#172B4D]">
-                  <div className="border-b border-[#E6E1D8] px-4 py-3 dark:border-[#344966]">
-                    <p className="text-sm font-bold text-[#172B4D] dark:text-white">
-                      Junayed Hasan
-                    </p>
-
-                    <p className="mt-1 text-xs text-gray-500 dark:text-gray-300">
-                      junayed@example.com
-                    </p>
-                  </div>
-
-                  {privateLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setProfileMenu(false)}
-                      className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-[#172B4D] transition hover:bg-[#F7F5F0] dark:text-white dark:hover:bg-[#203653]"
-                    >
-                      <span>{link.icon}</span>
-                      {link.name}
-                    </Link>
-                  ))}
-
-                  <div className="mt-1 border-t border-[#E6E1D8] pt-2 dark:border-[#344966]">
-                    <button
-                      onClick={handleLogout}
-                      className="w-full px-4 py-3 text-left text-sm font-bold text-[#B94B55] transition hover:bg-[#F7F5F0] dark:hover:bg-[#203653]"
-                    >
-                      ↪ Logout
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          ) : (
-            <Link
-              href="/login"
-              className="hidden rounded-lg bg-[#B94B55] px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#a63e48] sm:inline-flex"
-            >
-              Login
-            </Link>
-          )}
+                Login
+              </Link>
+            ))}
 
           {/* Mobile Menu Button */}
           <button
@@ -183,55 +200,57 @@ export default function Navbar() {
               </Link>
             ))}
 
-            {isLoggedIn ? (
-              <>
-                <div className="my-2 border-t border-[#E6E1D8] dark:border-[#344966]" />
+            {!isPending &&
+              (user ? (
+                <>
+                  <div className="my-2 border-t border-[#E6E1D8] dark:border-[#344966]" />
 
-                <div className="flex items-center gap-3">
-                  <img
-                    src="https://i.pravatar.cc/100"
-                    alt="User profile"
-                    className="h-11 w-11 rounded-full object-cover"
-                  />
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={userImage}
+                      alt="User profile"
+                      className="h-11 w-11 rounded-full object-cover"
+                    />
 
-                  <div>
-                    <p className="text-sm font-bold text-[#172B4D] dark:text-white">
-                      Junayed Hasan
-                    </p>
-                    <p className="text-xs text-gray-500 dark:text-gray-300">
-                      junayed@example.com
-                    </p>
+                    <div>
+                      <p className="text-sm font-bold text-[#172B4D] dark:text-white">
+                        {userName}
+                      </p>
+
+                      <p className="text-xs text-gray-500 dark:text-gray-300">
+                        {userEmail}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                {privateLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileMenu(false)}
-                    className="flex items-center gap-3 text-sm font-semibold text-[#172B4D] dark:text-white"
+                  {privateLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileMenu(false)}
+                      className="flex items-center gap-3 text-sm font-semibold text-[#172B4D] dark:text-white"
+                    >
+                      <span>{link.icon}</span>
+                      {link.name}
+                    </Link>
+                  ))}
+
+                  <button
+                    onClick={handleLogout}
+                    className="w-full rounded-lg bg-[#B94B55] px-5 py-3 text-center text-sm font-bold text-white"
                   >
-                    <span>{link.icon}</span>
-                    {link.name}
-                  </Link>
-                ))}
-
-                <button
-                  onClick={handleLogout}
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <Link
+                  href="/login"
+                  onClick={() => setMobileMenu(false)}
                   className="w-full rounded-lg bg-[#B94B55] px-5 py-3 text-center text-sm font-bold text-white"
                 >
-                  Logout
-                </button>
-              </>
-            ) : (
-              <Link
-                href="/login"
-                onClick={() => setMobileMenu(false)}
-                className="w-full rounded-lg bg-[#B94B55] px-5 py-3 text-center text-sm font-bold text-white"
-              >
-                Login
-              </Link>
-            )}
+                  Login
+                </Link>
+              ))}
           </div>
         </div>
       )}
