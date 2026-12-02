@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 
 const events = [
@@ -63,9 +66,22 @@ const categories = [
   "Donation",
   "Education",
   "Healthcare",
+  "Community Service",
+  "Food Distribution",
+  "Disaster Relief",
+  "Animal Welfare",
+  "Blood Donation",
+  "Social Awareness",
 ];
 
 export default function UpcomingEventsPage() {
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const filteredEvents =
+    selectedCategory === "All"
+      ? events
+      : events.filter((event) => event.type === selectedCategory);
+
   return (
     <main className="min-h-screen bg-[#F7F5F0] px-5 py-16 dark:bg-[#101D32] sm:px-8">
       <div className="mx-auto max-w-7xl">
@@ -85,14 +101,15 @@ export default function UpcomingEventsPage() {
           </p>
         </div>
 
-        {/* Category Filters - Visual Only */}
+        {/* Category Filters */}
         <div className="mt-12 flex flex-wrap justify-center gap-3">
-          {categories.map((category, index) => (
+          {categories.map((category) => (
             <button
               key={category}
               type="button"
+              onClick={() => setSelectedCategory(category)}
               className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${
-                index === 0
+                selectedCategory === category
                   ? "bg-[#172B4D] text-white"
                   : "border border-[#E6E1D8] bg-white text-[#667085] hover:border-[#347C68] hover:text-[#347C68] dark:border-[#344966] dark:bg-[#203653] dark:text-[#B8C4D6]"
               }`}
@@ -102,9 +119,14 @@ export default function UpcomingEventsPage() {
           ))}
         </div>
 
+        {/* Event Count */}
+        <p className="mt-10 text-sm font-semibold text-[#667085] dark:text-[#B8C4D6]">
+          Showing {filteredEvents.length} events
+        </p>
+
         {/* Event Cards */}
-        <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {events.map((event) => (
+        <div className="mt-5 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredEvents.map((event) => (
             <article
               key={event.id}
               className="overflow-hidden rounded-2xl border border-[#E6E1D8] bg-white transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-[#344966] dark:bg-[#203653]"
@@ -139,6 +161,18 @@ export default function UpcomingEventsPage() {
             </article>
           ))}
         </div>
+
+        {/* Empty State */}
+        {filteredEvents.length === 0 && (
+          <div className="py-20 text-center">
+            <h2 className="text-xl font-bold text-[#172B4D] dark:text-white">
+              No Events Found
+            </h2>
+            <p className="mt-2 text-sm text-[#667085] dark:text-[#B8C4D6]">
+              No events are currently available in this category.
+            </p>
+          </div>
+        )}
       </div>
     </main>
   );
