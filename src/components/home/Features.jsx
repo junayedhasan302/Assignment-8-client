@@ -29,7 +29,7 @@ const features = [
 
 export default function Features() {
   return (
-    <section className="bg-white px-5 py-20 dark:bg-[#172B4D] sm:px-8">
+    <section className="bg-white px-5 py-20 dark:bg-[#222B3B] sm:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-sm font-bold uppercase tracking-widest text-[#347C68]">
@@ -40,7 +40,7 @@ export default function Features() {
             Make a Difference Together
           </h2>
 
-          <p className="mt-4 leading-7 text-[#667085] dark:text-[#B8C4D6]">
+          <p className="mt-4 leading-7 text-[#667085] dark:text-[#CBD5E1]">
             Every small contribution matters. We make it easier for you to
             discover opportunities and become a part of positive change.
           </p>
@@ -53,7 +53,7 @@ export default function Features() {
             return (
               <div
                 key={feature.number}
-                className="rounded-2xl border border-[#E6E1D8] bg-[#F7F5F0] p-8 transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-[#344966] dark:bg-[#203653]"
+                className="rounded-2xl border border-[#E6E1D8] bg-[#F7F5F0] p-8 transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-[#2E3A4E] dark:bg-[#19202C]"
               >
                 <div className="flex items-center justify-between">
                   <div
@@ -71,7 +71,7 @@ export default function Features() {
                   {feature.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-7 text-[#667085] dark:text-[#B8C4D6]">
+                <p className="mt-3 text-sm leading-7 text-[#667085] dark:text-[#CBD5E1]">
                   {feature.description}
                 </p>
               </div>

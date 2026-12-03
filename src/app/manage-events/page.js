@@ -265,7 +265,7 @@ export default function ManageEventsPage() {
 
   if (isPending || !session?.user) {
     return (
-      <main className="min-h-screen bg-[#F7F5F0] px-4 py-10 dark:bg-[#101D32]">
+      <main className="min-h-screen bg-[#F7F5F0] px-4 py-10 dark:bg-[#12161F]">
         <div className="mx-auto max-w-6xl">
           <EventGridSkeleton count={4} columns="md:grid-cols-2" />
         </div>
@@ -274,17 +274,17 @@ export default function ManageEventsPage() {
   }
 
   const inputClass =
-    "w-full rounded-lg border border-[#E6E1D8] bg-[#F7F5F0] px-4 py-3 text-sm text-[#172B4D] outline-none focus:border-[#496B9A] dark:border-[#344966] dark:bg-[#172B4D] dark:text-white";
+    "w-full rounded-lg border border-[#E6E1D8] bg-[#F7F5F0] px-4 py-3 text-sm text-[#172B4D] outline-none focus:border-[#496B9A] dark:border-[#2E3A4E] dark:bg-[#222B3B] dark:text-white";
 
   return (
-    <main className="min-h-screen bg-[#F7F5F0] px-4 py-10 text-[#172B4D] dark:bg-[#101D32] dark:text-[#F7F5F0]">
+    <main className="min-h-screen bg-[#F7F5F0] px-4 py-10 text-[#172B4D] dark:bg-[#12161F] dark:text-[#F8FAFC]">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-[#172B4D] dark:text-white">
               Manage Events
             </h1>
-            <p className="mt-2 text-[#667085] dark:text-[#B8C4D6]">
+            <p className="mt-2 text-[#667085] dark:text-[#CBD5E1]">
               Manage the events you have created.
             </p>
           </div>
@@ -297,8 +297,8 @@ export default function ManageEventsPage() {
           </Link>
         </div>
 
-        <div className="mb-6 rounded-xl border border-[#E6E1D8] bg-white p-5 dark:border-[#344966] dark:bg-[#203653]">
-          <p className="text-sm text-[#667085] dark:text-[#B8C4D6]">
+        <div className="mb-6 rounded-xl border border-[#E6E1D8] bg-white p-5 dark:border-[#2E3A4E] dark:bg-[#19202C]">
+          <p className="text-sm text-[#667085] dark:text-[#CBD5E1]">
             Your Created Events
           </p>
           <p className="mt-1 text-3xl font-bold text-[#172B4D] dark:text-white">
@@ -315,11 +315,11 @@ export default function ManageEventsPage() {
         {loading ? (
           <EventGridSkeleton count={4} columns="md:grid-cols-2" />
         ) : events.length === 0 ? (
-          <div className="rounded-2xl border border-[#E6E1D8] bg-white px-5 py-16 text-center dark:border-[#344966] dark:bg-[#203653]">
+          <div className="rounded-2xl border border-[#E6E1D8] bg-white px-5 py-16 text-center dark:border-[#2E3A4E] dark:bg-[#19202C]">
             <h2 className="text-xl font-bold text-[#172B4D] dark:text-white">
               No Events Yet
             </h2>
-            <p className="mt-2 text-[#667085] dark:text-[#B8C4D6]">
+            <p className="mt-2 text-[#667085] dark:text-[#CBD5E1]">
               You have not created any events.
             </p>
             <Link
@@ -337,7 +337,7 @@ export default function ManageEventsPage() {
               return (
                 <article
                   key={event._id}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E1D8] bg-white shadow-sm dark:border-[#344966] dark:bg-[#203653]"
+                  className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E1D8] bg-white shadow-sm dark:border-[#2E3A4E] dark:bg-[#19202C]"
                 >
                   {event.thumbnail && (
                     <img
@@ -350,7 +350,7 @@ export default function ManageEventsPage() {
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex flex-wrap items-center gap-2">
                       {event.category && (
-                        <span className="rounded-full bg-[#F7F5F0] px-3 py-1 text-xs font-semibold text-[#B94B55] dark:bg-[#172B4D] dark:text-[#E58A92]">
+                        <span className="rounded-full bg-[#F7F5F0] px-3 py-1 text-xs font-semibold text-[#B94B55] dark:bg-[#222B3B] dark:text-[#E58A92]">
                           {event.category}
                         </span>
                       )}
@@ -358,7 +358,7 @@ export default function ManageEventsPage() {
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-semibold ${
                           isPast
-                            ? "bg-gray-100 text-gray-600 dark:bg-[#172B4D] dark:text-gray-400"
+                            ? "bg-gray-100 text-gray-600 dark:bg-[#222B3B] dark:text-gray-400"
                             : "bg-[#347C68]/10 text-[#347C68] dark:text-[#6EC7AE]"
                         }`}
                       >
@@ -370,7 +370,7 @@ export default function ManageEventsPage() {
                       {event.title}
                     </h2>
 
-                    <div className="mt-4 space-y-2 text-sm text-[#667085] dark:text-[#B8C4D6]">
+                    <div className="mt-4 space-y-2 text-sm text-[#667085] dark:text-[#CBD5E1]">
                       <p className="flex items-center gap-2">
                         <CalendarDays size={17} className="text-[#B94B55]" />
                         {formatEventDate(event.date)}
@@ -412,7 +412,7 @@ export default function ManageEventsPage() {
       {/* Edit Event Modal */}
       {editingEvent && (
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 p-4">
-          <div className="my-8 w-full max-w-2xl rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-xl dark:border-[#344966] dark:bg-[#203653]">
+          <div className="my-8 w-full max-w-2xl rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-xl dark:border-[#2E3A4E] dark:bg-[#19202C]">
             <div className="mb-6 flex items-center justify-between">
               <h2 className="text-2xl font-bold text-[#172B4D] dark:text-white">
                 Edit Event
@@ -422,7 +422,7 @@ export default function ManageEventsPage() {
                 type="button"
                 onClick={closeEditModal}
                 disabled={saving}
-                className="rounded-full p-2 text-[#667085] hover:bg-[#F7F5F0] dark:text-[#B8C4D6] dark:hover:bg-[#172B4D]"
+                className="rounded-full p-2 text-[#667085] hover:bg-[#F7F5F0] dark:text-[#CBD5E1] dark:hover:bg-[#172B4D]"
                 aria-label="Close edit form"
               >
                 <X size={22} />
@@ -556,7 +556,7 @@ export default function ManageEventsPage() {
                   type="button"
                   onClick={closeEditModal}
                   disabled={saving}
-                  className="rounded-lg border border-[#E6E1D8] px-5 py-3 text-sm font-semibold text-[#667085] dark:border-[#344966] dark:text-[#B8C4D6]"
+                  className="rounded-lg border border-[#E6E1D8] px-5 py-3 text-sm font-semibold text-[#667085] dark:border-[#2E3A4E] dark:text-[#CBD5E1]"
                 >
                   Cancel
                 </button>
@@ -577,7 +577,7 @@ export default function ManageEventsPage() {
       {/* Delete Confirmation Modal */}
       {deletingEvent && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-xl dark:border-[#344966] dark:bg-[#203653]">
+          <div className="w-full max-w-md rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-xl dark:border-[#2E3A4E] dark:bg-[#19202C]">
             <div className="mb-4 flex items-center gap-3">
               <div className="rounded-full bg-[#B94B55]/10 p-3 text-[#B94B55]">
                 <AlertTriangle size={24} />
@@ -587,7 +587,7 @@ export default function ManageEventsPage() {
               </h2>
             </div>
 
-            <p className="mb-6 text-sm text-[#667085] dark:text-[#B8C4D6]">
+            <p className="mb-6 text-sm text-[#667085] dark:text-[#CBD5E1]">
               Are you sure you want to delete{" "}
               <span className="font-semibold text-[#172B4D] dark:text-white">
                 {deletingEvent.title}
@@ -600,7 +600,7 @@ export default function ManageEventsPage() {
                 type="button"
                 onClick={() => setDeletingEvent(null)}
                 disabled={deleting}
-                className="rounded-lg border border-[#E6E1D8] px-5 py-2.5 text-sm font-semibold text-[#667085] dark:border-[#344966] dark:text-[#B8C4D6]"
+                className="rounded-lg border border-[#E6E1D8] px-5 py-2.5 text-sm font-semibold text-[#667085] dark:border-[#2E3A4E] dark:text-[#CBD5E1]"
               >
                 Cancel
               </button>

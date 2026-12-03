@@ -152,7 +152,7 @@ export default function ProfilePage() {
 
   if (isPending || !user) {
     return (
-      <section className="min-h-screen bg-[#F7F5F0] px-4 py-8 dark:bg-[#101D32] sm:px-6">
+      <section className="min-h-screen bg-[#F7F5F0] px-4 py-8 dark:bg-[#12161F] sm:px-6">
         <ProfileSkeleton />
       </section>
     );
@@ -160,14 +160,14 @@ export default function ProfilePage() {
 
   const initial = (user.name || "U").charAt(0).toUpperCase();
   const inputClass =
-    "w-full rounded-lg border border-[#D8E0EA] bg-[#F7F5F0] px-3 py-2.5 text-sm text-[#172B4D] outline-none focus:border-[#347C68] dark:border-[#30415B] dark:bg-[#101D32] dark:text-white";
+    "w-full rounded-lg border border-[#D8E0EA] bg-[#F7F5F0] px-3 py-2.5 text-sm text-[#172B4D] outline-none focus:border-[#347C68] dark:border-[#2E3A4E] dark:bg-[#12161F] dark:text-white";
   const labelClass =
     "mb-1.5 block text-xs font-bold text-[#172B4D] dark:text-gray-200";
   const cardClass =
-    "rounded-xl border border-[#E6E1D8] bg-white p-5 shadow-sm dark:border-[#30415B] dark:bg-[#172B4D]";
+    "rounded-xl border border-[#E6E1D8] bg-white p-5 shadow-sm dark:border-[#2E3A4E] dark:bg-[#222B3B]";
 
   return (
-    <section className="min-h-screen bg-[#F7F5F0] px-4 py-8 dark:bg-[#101D32] sm:px-6">
+    <section className="min-h-screen bg-[#F7F5F0] px-4 py-8 dark:bg-[#12161F] sm:px-6">
       <div className="mx-auto max-w-5xl">
         {/* Header */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -260,7 +260,7 @@ export default function ProfilePage() {
               </div>
 
               {photoURL.trim() && (
-                <div className="flex items-center gap-3 rounded-lg bg-[#F7F5F0] p-2.5 dark:bg-[#101D32]">
+                <div className="flex items-center gap-3 rounded-lg bg-[#F7F5F0] p-2.5 dark:bg-[#12161F]">
                   {!previewImageError ? (
                     <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg">
                       <Image
@@ -306,7 +306,7 @@ export default function ProfilePage() {
               </button>
             </form>
 
-            <div className="mt-4 border-t border-[#E6E1D8] pt-3 dark:border-[#30415B]">
+            <div className="mt-4 border-t border-[#E6E1D8] pt-3 dark:border-[#2E3A4E]">
               <p className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[#172B4D] dark:text-white">
                 <Mail size={14} /> Email Address
               </p>
@@ -443,7 +443,7 @@ export default function ProfilePage() {
           <div className="grid gap-3 sm:grid-cols-2">
             <Link
               href="/joined-events"
-              className="rounded-lg border border-[#E6E1D8] p-3 transition hover:border-[#347C68] dark:border-[#30415B]"
+              className="rounded-lg border border-[#E6E1D8] p-3 transition hover:border-[#347C68] dark:border-[#2E3A4E]"
             >
               <p className="text-sm font-semibold text-[#172B4D] dark:text-white">
                 Joined Events
@@ -452,7 +452,7 @@ export default function ProfilePage() {
             </Link>
             <Link
               href="/manage-events"
-              className="rounded-lg border border-[#E6E1D8] p-3 transition hover:border-[#496B9A] dark:border-[#30415B]"
+              className="rounded-lg border border-[#E6E1D8] p-3 transition hover:border-[#496B9A] dark:border-[#2E3A4E]"
             >
               <p className="text-sm font-semibold text-[#172B4D] dark:text-white">
                 Created Events

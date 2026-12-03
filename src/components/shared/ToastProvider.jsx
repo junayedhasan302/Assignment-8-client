@@ -41,10 +41,10 @@ export function ToastProvider({ children }) {
         {toasts.map((item) => {
           const styles =
             item.type === "success"
-              ? "border-[#347C68]/30 bg-white text-[#172B4D] dark:border-[#347C68]/50 dark:bg-[#203653] dark:text-white"
+              ? "border-[#347C68]/30 bg-white text-[#172B4D] dark:border-[#347C68]/50 dark:bg-[#19202C] dark:text-white"
               : item.type === "error"
-                ? "border-[#B94B55]/30 bg-white text-[#172B4D] dark:border-[#B94B55]/50 dark:bg-[#203653] dark:text-white"
-                : "border-[#496B9A]/30 bg-white text-[#172B4D] dark:border-[#496B9A]/50 dark:bg-[#203653] dark:text-white";
+                ? "border-[#B94B55]/30 bg-white text-[#172B4D] dark:border-[#B94B55]/50 dark:bg-[#19202C] dark:text-white"
+                : "border-[#496B9A]/30 bg-white text-[#172B4D] dark:border-[#496B9A]/50 dark:bg-[#19202C] dark:text-white";
 
           const Icon =
             item.type === "success"
@@ -74,7 +74,7 @@ export function ToastProvider({ children }) {
                 type="button"
                 onClick={() => removeToast(item.id)}
                 aria-label="Close notification"
-                className="rounded p-0.5 text-[#667085] transition hover:text-[#172B4D] dark:text-[#B8C4D6] dark:hover:text-white"
+                className="rounded p-0.5 text-[#667085] transition hover:text-[#172B4D] dark:text-[#CBD5E1] dark:hover:text-white"
               >
                 <X size={15} />
               </button>

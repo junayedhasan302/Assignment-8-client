@@ -173,21 +173,21 @@ export default function CreateEventPage() {
   };
 
   const inputClass =
-    "w-full rounded-lg border border-[#E6E1D8] bg-[#F7F5F0] px-3.5 py-3 text-sm text-[#172B4D] outline-none transition focus:border-[#347C68] focus:ring-2 focus:ring-[#347C68]/10 dark:border-[#344966] dark:bg-[#172B4D] dark:text-white";
+    "w-full rounded-lg border border-[#E6E1D8] bg-[#F7F5F0] px-3.5 py-3 text-sm text-[#172B4D] outline-none transition focus:border-[#347C68] focus:ring-2 focus:ring-[#347C68]/10 dark:border-[#2E3A4E] dark:bg-[#222B3B] dark:text-white";
 
   const labelClass =
     "mb-1.5 block text-sm font-semibold text-[#172B4D] dark:text-white";
 
   if (isPending || !session?.user) {
     return (
-      <main className="min-h-screen bg-[#F7F5F0] px-4 py-8 dark:bg-[#101D32] sm:px-6">
+      <main className="min-h-screen bg-[#F7F5F0] px-4 py-8 dark:bg-[#12161F] sm:px-6">
         <FormSkeleton />
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#F7F5F0] px-4 py-8 dark:bg-[#101D32] sm:px-6">
+    <main className="min-h-screen bg-[#F7F5F0] px-4 py-8 dark:bg-[#12161F] sm:px-6">
       <div className="mx-auto max-w-3xl">
         <Link
           href="/upcoming-events"
@@ -206,12 +206,12 @@ export default function CreateEventPage() {
             Create an Event
           </h1>
 
-          <p className="mt-2 text-sm text-[#667085] dark:text-[#B8C4D6]">
+          <p className="mt-2 text-sm text-[#667085] dark:text-[#CBD5E1]">
             Organize an event and bring your community together.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#E6E1D8] bg-white p-5 shadow-sm dark:border-[#344966] dark:bg-[#203653] sm:p-7">
+        <div className="rounded-2xl border border-[#E6E1D8] bg-white p-5 shadow-sm dark:border-[#2E3A4E] dark:bg-[#19202C] sm:p-7">
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <div>
               <label htmlFor="title" className={labelClass}>
@@ -280,7 +280,7 @@ export default function CreateEventPage() {
                       className={`flex min-w-0 items-center justify-center gap-1.5 rounded-lg border px-2 py-2.5 text-center text-xs font-semibold transition ${
                         selected
                           ? "border-[#347C68] bg-[#347C68] text-white"
-                          : "border-[#E6E1D8] bg-[#F7F5F0] text-[#172B4D] hover:border-[#347C68] dark:border-[#344966] dark:bg-[#172B4D] dark:text-gray-200"
+                          : "border-[#E6E1D8] bg-[#F7F5F0] text-[#172B4D] hover:border-[#347C68] dark:border-[#2E3A4E] dark:bg-[#222B3B] dark:text-gray-200"
                       }`}
                     >
                       <Icon size={15} className="shrink-0" />
@@ -380,12 +380,12 @@ export default function CreateEventPage() {
               )}
             </div>
 
-            <div className="rounded-lg bg-[#F7F5F0] px-3.5 py-3 text-sm text-[#667085] dark:bg-[#172B4D] dark:text-gray-300">
+            <div className="rounded-lg bg-[#F7F5F0] px-3.5 py-3 text-sm text-[#667085] dark:bg-[#222B3B] dark:text-gray-300">
               <span className="font-semibold">Creator:</span>{" "}
               {session.user.email}
             </div>
 
-            <div className="border-t border-[#E6E1D8] pt-4 dark:border-[#344966]">
+            <div className="border-t border-[#E6E1D8] pt-4 dark:border-[#2E3A4E]">
               <button
                 type="submit"
                 disabled={loading}

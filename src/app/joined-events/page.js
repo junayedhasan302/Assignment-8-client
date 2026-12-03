@@ -119,7 +119,7 @@ export default function JoinedEventsPage() {
 
   if (isPending || !session?.user) {
     return (
-      <main className="min-h-screen bg-[#F7F5F0] px-5 py-12 dark:bg-[#101D32] sm:px-8">
+      <main className="min-h-screen bg-[#F7F5F0] px-5 py-12 dark:bg-[#12161F] sm:px-8">
         <div className="mx-auto max-w-6xl">
           <EventGridSkeleton count={3} columns="md:grid-cols-2 lg:grid-cols-3" />
         </div>
@@ -128,7 +128,7 @@ export default function JoinedEventsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F7F5F0] px-5 py-12 dark:bg-[#101D32] sm:px-8">
+    <main className="min-h-screen bg-[#F7F5F0] px-5 py-12 dark:bg-[#12161F] sm:px-8">
       <div className="mx-auto max-w-6xl">
         {/* Header */}
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -141,7 +141,7 @@ export default function JoinedEventsPage() {
               Joined Events
             </h1>
 
-            <p className="mt-3 text-sm text-[#667085] dark:text-[#B8C4D6]">
+            <p className="mt-3 text-sm text-[#667085] dark:text-[#CBD5E1]">
               Keep track of the events you have joined.
             </p>
           </div>
@@ -156,14 +156,14 @@ export default function JoinedEventsPage() {
         </div>
 
         {/* Total Joined Events */}
-        <div className="mt-8 rounded-2xl border border-[#E6E1D8] bg-white p-6 dark:border-[#344966] dark:bg-[#203653]">
+        <div className="mt-8 rounded-2xl border border-[#E6E1D8] bg-white p-6 dark:border-[#2E3A4E] dark:bg-[#19202C]">
           <div className="flex items-center gap-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#347C68]/10 text-[#347C68]">
               <Users size={24} />
             </div>
 
             <div>
-              <p className="text-sm font-medium text-[#667085] dark:text-[#B8C4D6]">
+              <p className="text-sm font-medium text-[#667085] dark:text-[#CBD5E1]">
                 Total Joined Events
               </p>
 
@@ -185,14 +185,14 @@ export default function JoinedEventsPage() {
           <EventGridSkeleton count={3} columns="md:grid-cols-2 lg:grid-cols-3" />
         ) : events.length === 0 ? (
           /* Empty State */
-          <div className="mt-8 rounded-2xl border border-dashed border-[#D8E0EA] bg-white px-6 py-16 text-center dark:border-[#344966] dark:bg-[#203653]">
+          <div className="mt-8 rounded-2xl border border-dashed border-[#D8E0EA] bg-white px-6 py-16 text-center dark:border-[#2E3A4E] dark:bg-[#19202C]">
             <Users size={40} className="mx-auto text-[#98A2B3]" />
 
             <h2 className="mt-5 text-xl font-bold text-[#172B4D] dark:text-white">
               No Joined Events Yet
             </h2>
 
-            <p className="mt-2 text-sm text-[#667085] dark:text-[#B8C4D6]">
+            <p className="mt-2 text-sm text-[#667085] dark:text-[#CBD5E1]">
               You haven&apos;t joined any events. Explore upcoming events and
               participate.
             </p>
@@ -211,7 +211,7 @@ export default function JoinedEventsPage() {
             {events.map((event) => (
               <div
                 key={event._id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E1D8] bg-white dark:border-[#344966] dark:bg-[#203653]"
+                className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E1D8] bg-white dark:border-[#2E3A4E] dark:bg-[#19202C]"
               >
                 <div className="relative">
                   <img
@@ -234,7 +234,7 @@ export default function JoinedEventsPage() {
                     {event.title}
                   </h2>
 
-                  <div className="mt-4 space-y-3 text-sm text-[#667085] dark:text-[#B8C4D6]">
+                  <div className="mt-4 space-y-3 text-sm text-[#667085] dark:text-[#CBD5E1]">
                     <p className="flex items-center gap-2">
                       <CalendarDays
                         size={16}
@@ -249,7 +249,7 @@ export default function JoinedEventsPage() {
                     </p>
                   </div>
 
-                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#E6E1D8] pt-5 dark:border-[#344966]">
+                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#E6E1D8] pt-5 dark:border-[#2E3A4E]">
                     <Link
                       href={`/events/${event._id}`}
                       className="inline-flex items-center gap-1 text-sm font-bold text-[#347C68] hover:underline"
@@ -277,12 +277,12 @@ export default function JoinedEventsPage() {
       {/* Leave Confirmation Modal */}
       {leavingId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-5">
-          <div className="w-full max-w-md rounded-2xl border border-[#E6E1D8] bg-white p-6 dark:border-[#344966] dark:bg-[#203653]">
+          <div className="w-full max-w-md rounded-2xl border border-[#E6E1D8] bg-white p-6 dark:border-[#2E3A4E] dark:bg-[#19202C]">
             <h2 className="text-xl font-extrabold text-[#172B4D] dark:text-white">
               Leave This Event?
             </h2>
 
-            <p className="mt-3 text-sm leading-6 text-[#667085] dark:text-[#B8C4D6]">
+            <p className="mt-3 text-sm leading-6 text-[#667085] dark:text-[#CBD5E1]">
               Are you sure you want to leave this event? You can join again
               later.
             </p>

@@ -46,7 +46,7 @@ export default function UpcomingEventsPage() {
       : events.filter((event) => event.category === selectedCategory);
 
   return (
-    <main className="min-h-screen bg-[#F7F5F0] px-5 py-16 dark:bg-[#101D32] sm:px-8">
+    <main className="min-h-screen bg-[#F7F5F0] px-5 py-16 dark:bg-[#12161F] sm:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
           <span className="text-sm font-bold uppercase tracking-widest text-[#347C68]">
@@ -57,7 +57,7 @@ export default function UpcomingEventsPage() {
             Upcoming Events
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl leading-7 text-[#667085] dark:text-[#B8C4D6]">
+          <p className="mx-auto mt-5 max-w-2xl leading-7 text-[#667085] dark:text-[#CBD5E1]">
             Find meaningful opportunities, connect with your community, and take
             part in activities that create positive change.
           </p>
@@ -72,7 +72,7 @@ export default function UpcomingEventsPage() {
               className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${
                 selectedCategory === category
                   ? "bg-[#172B4D] text-white dark:bg-[#B94B55]"
-                  : "border border-[#E6E1D8] bg-white text-[#667085] hover:border-[#347C68] hover:text-[#347C68] dark:border-[#344966] dark:bg-[#203653] dark:text-[#B8C4D6]"
+                  : "border border-[#E6E1D8] bg-white text-[#667085] hover:border-[#347C68] hover:text-[#347C68] dark:border-[#2E3A4E] dark:bg-[#19202C] dark:text-[#CBD5E1]"
               }`}
             >
               {category}
@@ -81,7 +81,7 @@ export default function UpcomingEventsPage() {
         </div>
 
         {!loading && !error && (
-          <p className="mt-10 text-sm font-semibold text-[#667085] dark:text-[#B8C4D6]">
+          <p className="mt-10 text-sm font-semibold text-[#667085] dark:text-[#CBD5E1]">
             Showing {filteredEvents.length} upcoming{" "}
             {filteredEvents.length === 1 ? "event" : "events"}
           </p>
@@ -100,7 +100,7 @@ export default function UpcomingEventsPage() {
             {filteredEvents.map((event) => (
               <article
                 key={event._id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E1D8] bg-white transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-[#344966] dark:bg-[#203653]"
+                className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E1D8] bg-white transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-[#2E3A4E] dark:bg-[#19202C]"
               >
                 <div className="relative h-56 w-full">
                   <Image
@@ -122,7 +122,7 @@ export default function UpcomingEventsPage() {
                     {event.title}
                   </h2>
 
-                  <div className="mt-4 space-y-2 text-sm text-[#667085] dark:text-[#B8C4D6]">
+                  <div className="mt-4 space-y-2 text-sm text-[#667085] dark:text-[#CBD5E1]">
                     <p className="flex items-center gap-2">
                       <MapPin size={16} className="shrink-0 text-[#347C68]" />
                       <span className="truncate">{event.location}</span>
@@ -155,7 +155,7 @@ export default function UpcomingEventsPage() {
                   No Events Found
                 </h2>
 
-                <p className="mt-2 text-sm text-[#667085] dark:text-[#B8C4D6]">
+                <p className="mt-2 text-sm text-[#667085] dark:text-[#CBD5E1]">
                   No upcoming events are currently available in this category.
                 </p>
               </div>

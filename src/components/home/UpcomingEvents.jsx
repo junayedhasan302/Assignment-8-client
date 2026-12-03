@@ -38,7 +38,7 @@ export default function UpcomingEvents() {
   }, []);
 
   return (
-    <section className="bg-[#F7F5F0] px-5 py-20 dark:bg-[#101D32] sm:px-8">
+    <section className="bg-[#F7F5F0] px-5 py-20 dark:bg-[#12161F] sm:px-8">
       <div className="mx-auto max-w-7xl">
         {/* Heading */}
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -51,7 +51,7 @@ export default function UpcomingEvents() {
               Upcoming Events
             </h2>
 
-            <p className="mt-4 max-w-xl leading-7 text-[#667085] dark:text-[#B8C4D6]">
+            <p className="mt-4 max-w-xl leading-7 text-[#667085] dark:text-[#CBD5E1]">
               Explore upcoming opportunities and find your next way to make a
               difference.
             </p>
@@ -82,7 +82,7 @@ export default function UpcomingEvents() {
             {events.map((event) => (
               <article
                 key={event._id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E1D8] bg-white transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-[#344966] dark:bg-[#203653]"
+                className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E1D8] bg-white transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-[#2E3A4E] dark:bg-[#19202C]"
               >
                 <img
                   src={event.thumbnail}
@@ -99,7 +99,7 @@ export default function UpcomingEvents() {
                     {event.title}
                   </h3>
 
-                  <div className="mt-4 space-y-2 text-sm text-[#667085] dark:text-[#B8C4D6]">
+                  <div className="mt-4 space-y-2 text-sm text-[#667085] dark:text-[#CBD5E1]">
                     <p className="flex items-center gap-2">
                       <MapPin size={16} className="shrink-0 text-[#347C68]" />
                       <span className="truncate">{event.location}</span>
@@ -131,7 +131,7 @@ export default function UpcomingEvents() {
 
         {/* Empty State */}
         {!loading && !error && events.length === 0 && (
-          <p className="py-16 text-center text-[#667085] dark:text-[#B8C4D6]">
+          <p className="py-16 text-center text-[#667085] dark:text-[#CBD5E1]">
             No upcoming events available right now.
           </p>
         )}

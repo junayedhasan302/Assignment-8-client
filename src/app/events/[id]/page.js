@@ -33,7 +33,7 @@ export default async function EventDetailsPage({ params }) {
   const eventDate = formatEventDate(event.date);
 
   return (
-    <main className="min-h-screen bg-[#F7F5F0] px-4 py-10 text-[#172B4D] dark:bg-[#101D32] dark:text-[#F7F5F0]">
+    <main className="min-h-screen bg-[#F7F5F0] px-4 py-10 text-[#172B4D] dark:bg-[#12161F] dark:text-[#F8FAFC]">
       <div className="mx-auto max-w-5xl">
         <Link
           href="/upcoming-events"
@@ -43,7 +43,7 @@ export default async function EventDetailsPage({ params }) {
           Back to Events
         </Link>
 
-        <article className="overflow-hidden rounded-2xl border border-[#E6E1D8] bg-white shadow-sm dark:border-[#344966] dark:bg-[#203653]">
+        <article className="overflow-hidden rounded-2xl border border-[#E6E1D8] bg-white shadow-sm dark:border-[#2E3A4E] dark:bg-[#19202C]">
           {event.thumbnail && (
             <div className="h-64 w-full overflow-hidden sm:h-96">
               <img
@@ -56,7 +56,7 @@ export default async function EventDetailsPage({ params }) {
 
           <div className="p-6 sm:p-10">
             {event.category && (
-              <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#F7F5F0] px-4 py-2 text-sm font-semibold text-[#B94B55] dark:bg-[#172B4D] dark:text-[#E58A92]">
+              <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#F7F5F0] px-4 py-2 text-sm font-semibold text-[#B94B55] dark:bg-[#222B3B] dark:text-[#E58A92]">
                 <Tag size={15} />
                 {event.category}
               </span>
@@ -66,15 +66,15 @@ export default async function EventDetailsPage({ params }) {
               {event.title}
             </h1>
 
-            <p className="mb-8 whitespace-pre-line leading-8 text-[#667085] dark:text-[#B8C4D6]">
+            <p className="mb-8 whitespace-pre-line leading-8 text-[#667085] dark:text-[#CBD5E1]">
               {event.description}
             </p>
 
-            <div className="grid gap-5 rounded-xl bg-[#F7F5F0] p-5 dark:bg-[#172B4D] sm:grid-cols-2">
+            <div className="grid gap-5 rounded-xl bg-[#F7F5F0] p-5 dark:bg-[#222B3B] sm:grid-cols-2">
               <div className="flex items-center gap-3">
                 <CalendarDays className="shrink-0 text-[#B94B55]" size={22} />
                 <div>
-                  <p className="text-sm text-[#667085] dark:text-[#B8C4D6]">
+                  <p className="text-sm text-[#667085] dark:text-[#CBD5E1]">
                     Event Date
                   </p>
                   <p className="font-semibold text-[#172B4D] dark:text-white">
@@ -86,7 +86,7 @@ export default async function EventDetailsPage({ params }) {
               <div className="flex items-center gap-3">
                 <MapPin className="shrink-0 text-[#347C68]" size={22} />
                 <div>
-                  <p className="text-sm text-[#667085] dark:text-[#B8C4D6]">
+                  <p className="text-sm text-[#667085] dark:text-[#CBD5E1]">
                     Location
                   </p>
                   <p className="font-semibold text-[#172B4D] dark:text-white">
@@ -98,7 +98,7 @@ export default async function EventDetailsPage({ params }) {
               <div className="flex items-center gap-3 sm:col-span-2">
                 <UserRound className="shrink-0 text-[#496B9A]" size={22} />
                 <div>
-                  <p className="text-sm text-[#667085] dark:text-[#B8C4D6]">
+                  <p className="text-sm text-[#667085] dark:text-[#CBD5E1]">
                     Organizer
                   </p>
                   <p className="break-all font-semibold text-[#172B4D] dark:text-white">

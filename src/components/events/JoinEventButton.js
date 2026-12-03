@@ -127,7 +127,7 @@ export default function JoinEventButton({ eventId, creatorEmail }) {
 
   if (isPending || loading) {
     return (
-      <div className="h-12 w-36 animate-pulse rounded-lg bg-[#E6E1D8] dark:bg-[#2B4364]" />
+      <div className="h-12 w-36 animate-pulse rounded-lg bg-[#E6E1D8] dark:bg-[#222B3B]" />
     );
   }
 
