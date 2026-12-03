@@ -1,42 +1,85 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { signIn } from "@/lib/auth-client";
+import { AlertCircle, Eye, EyeOff, LoaderCircle } from "lucide-react";
+import { signIn, useSession } from "@/lib/auth-client";
+import { useToast } from "@/components/shared/ToastProvider";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function LoginPage() {
   const router = useRouter();
+  const toast = useToast();
+  const { data: session, isPending } = useSession();
 
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  // Authenticated user ke login page e rakha jabe na
+  useEffect(() => {
+    if (!isPending && session?.user) {
+      router.replace("/");
+    }
+  }, [isPending, session, router]);
+
+  const validateForm = () => {
+    const errors = {};
+    const trimmedEmail = email.trim();
+
+    if (!trimmedEmail) {
+      errors.email = "Email address is required.";
+    } else if (!EMAIL_REGEX.test(trimmedEmail)) {
+      errors.email = "Please enter a valid email address.";
+    }
+
+    if (!password) {
+      errors.password = "Password is required.";
+    }
+
+    setFieldErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
 
   // Email and Password Login
   const handleLogin = async (e) => {
     e.preventDefault();
-
     setError("");
+
+    if (!validateForm()) {
+      toast.error("Please fix the highlighted fields.");
+      return;
+    }
+
     setLoading(true);
 
     try {
       const result = await signIn.email({
-        email,
+        email: email.trim(),
         password,
         callbackURL: "/",
       });
 
       if (result.error) {
-        setError(result.error.message || "Login failed. Please try again.");
+        const msg =
+          result.error.message || "Invalid email or password. Please try again.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
 
+      toast.success("Welcome back! Signed in successfully.");
       router.push("/");
       router.refresh();
-    } catch (error) {
-      setError(error.message || "Something went wrong. Please try again.");
+    } catch (err) {
+      const msg = err.message || "Something went wrong. Please try again.";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -48,15 +91,32 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      await signIn.social({
+      const result = await signIn.social({
         provider: "google",
         callbackURL: "/",
       });
-    } catch (error) {
-      setError(error.message || "Google login failed.");
+
+      if (result?.error) {
+        const msg = result.error.message || "Google login failed.";
+        setError(msg);
+        toast.error(msg);
+        setLoading(false);
+      }
+    } catch (err) {
+      const msg = err.message || "Google login failed.";
+      setError(msg);
+      toast.error(msg);
       setLoading(false);
     }
   };
+
+  if (isPending || session?.user) {
+    return (
+      <main className="flex min-h-[80vh] items-center justify-center bg-[#F7F5F0] dark:bg-[#101D32]">
+        <LoaderCircle className="animate-spin text-[#347C68]" size={30} />
+      </main>
+    );
+  }
 
   return (
     <main className="flex min-h-[80vh] items-center justify-center bg-[#F7F5F0] px-5 py-16 dark:bg-[#101D32]">
@@ -92,7 +152,7 @@ export default function LoginPage() {
         </div>
 
         {/* Login Form */}
-        <form onSubmit={handleLogin} className="mt-8 space-y-5">
+        <form onSubmit={handleLogin} noValidate className="mt-8 space-y-5">
           {/* Email */}
           <div>
             <label
@@ -108,11 +168,21 @@ export default function LoginPage() {
               type="email"
               placeholder="Enter your email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (fieldErrors.email) {
+                  setFieldErrors((prev) => ({ ...prev, email: "" }));
+                }
+              }}
               required
               autoComplete="email"
               className="w-full rounded-lg border border-[#E6E1D8] bg-[#F7F5F0] px-4 py-3 text-sm text-[#172B4D] outline-none transition focus:border-[#347C68] dark:border-[#344966] dark:bg-[#172B4D] dark:text-white"
             />
+            {fieldErrors.email && (
+              <p className="mt-1.5 text-xs font-medium text-[#B94B55]">
+                {fieldErrors.email}
+              </p>
+            )}
           </div>
 
           {/* Password */}
@@ -131,36 +201,55 @@ export default function LoginPage() {
                 type={showPassword ? "text" : "password"}
                 placeholder="Enter your password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (fieldErrors.password) {
+                    setFieldErrors((prev) => ({ ...prev, password: "" }));
+                  }
+                }}
                 required
                 autoComplete="current-password"
-                className="w-full rounded-lg border border-[#E6E1D8] bg-[#F7F5F0] px-4 py-3 pr-20 text-sm text-[#172B4D] outline-none transition focus:border-[#347C68] dark:border-[#344966] dark:bg-[#172B4D] dark:text-white"
+                className="w-full rounded-lg border border-[#E6E1D8] bg-[#F7F5F0] px-4 py-3 pr-12 text-sm text-[#172B4D] outline-none transition focus:border-[#347C68] dark:border-[#344966] dark:bg-[#172B4D] dark:text-white"
               />
 
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-[#347C68]"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#667085] transition hover:text-[#347C68]"
               >
-                {showPassword ? "Hide" : "Show"}
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
+            {fieldErrors.password && (
+              <p className="mt-1.5 text-xs font-medium text-[#B94B55]">
+                {fieldErrors.password}
+              </p>
+            )}
           </div>
 
           {/* Error Message */}
           {error && (
-            <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600 dark:bg-red-950/30 dark:text-red-400">
-              {error}
-            </p>
+            <div className="flex items-start gap-2 rounded-lg border border-[#B94B55]/20 bg-[#B94B55]/10 px-4 py-3 text-sm text-[#B94B55]">
+              <AlertCircle size={18} className="mt-0.5 shrink-0" />
+              <p>{error}</p>
+            </div>
           )}
 
           {/* Login Button */}
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[#172B4D] py-3.5 text-sm font-bold text-white transition hover:bg-[#243D63] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#172B4D] py-3.5 text-sm font-bold text-white transition hover:bg-[#243D63] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {loading ? "Signing In..." : "Sign In"}
+            {loading ? (
+              <>
+                <LoaderCircle size={18} className="animate-spin" />
+                Signing In...
+              </>
+            ) : (
+              "Sign In"
+            )}
           </button>
         </form>
 
@@ -182,17 +271,30 @@ export default function LoginPage() {
           disabled={loading}
           className="flex w-full items-center justify-center gap-3 rounded-lg border border-[#E6E1D8] bg-white py-3 text-sm font-bold text-[#172B4D] transition hover:bg-[#F7F5F0] disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#344966] dark:bg-[#172B4D] dark:text-white dark:hover:bg-[#243D63]"
         >
-          <img
-            src="https://www.google.com/favicon.ico"
-            alt="Google"
-            className="h-5 w-5"
-          />
+          <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+            <path
+              fill="#4285F4"
+              d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+            />
+            <path
+              fill="#34A853"
+              d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+            />
+            <path
+              fill="#EA4335"
+              d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+            />
+          </svg>
           Continue with Google
         </button>
 
         {/* Register Link */}
         <p className="mt-8 text-center text-sm text-[#667085] dark:text-[#B8C4D6]">
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <Link
             href="/register"
             className="font-bold text-[#B94B55] hover:underline"
