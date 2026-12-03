@@ -1,11 +1,11 @@
-import { Manrope, Hind_Siliguri } from "next/font/google";
+import { Plus_Jakarta_Sans, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import { ToastProvider } from "@/components/shared/ToastProvider";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
 });
@@ -24,7 +24,9 @@ export const metadata = {
   description:
     "একসাথে, মানুষের পাশে। Discover, create, and join meaningful community service events with Pashe Daran.",
   icons: {
-    icon: "/images/favicon.png",
+    icon: [{ url: "/images/favicon.png", type: "image/png" }],
+    shortcut: "/images/favicon.png",
+    apple: "/images/favicon.png",
   },
 };
 
@@ -45,13 +47,13 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${hindSiliguri.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${hindSiliguri.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-[#F7F5F0] text-[#172B4D] dark:bg-[#101D32] dark:text-[#F7F5F0]">
+      <body className="min-h-full flex flex-col bg-[#F7F5F0] text-[#172B4D] dark:bg-[#12161F] dark:text-[#F8FAFC]">
         <ToastProvider>
           <Navbar />
           <main className="flex-1">{children}</main>
