@@ -96,6 +96,7 @@ export default function ProfilePage() {
       }
     }
 
+    // Better Auth diye user profile update kora
     try {
       setProfileLoading(true);
       const { error } = await authClient.updateUser({

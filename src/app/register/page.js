@@ -45,6 +45,7 @@ export default function RegisterPage() {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState("");
 
+  // Logged in user ke home e pathano
   useEffect(() => {
     if (!isPending && session?.user) {
       router.replace("/");

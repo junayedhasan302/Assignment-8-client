@@ -28,6 +28,7 @@ export default function LoginPage() {
     }
   }, [isPending, session, router]);
 
+  // Form submit er age field validate kora
   const validateForm = () => {
     const errors = {};
     const trimmedEmail = email.trim();

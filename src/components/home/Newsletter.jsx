@@ -30,6 +30,7 @@ export default function Newsletter() {
       return;
     }
 
+    // Backend API te subscriber email save kora
     try {
       setLoading(true);
 

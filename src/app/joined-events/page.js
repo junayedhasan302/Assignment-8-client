@@ -52,6 +52,7 @@ export default function JoinedEventsPage() {
           throw new Error("Authentication token not found.");
         }
 
+        // Shudhu logged in user er joined events ana
         const response = await fetch(`${API_URL}/joined-events`, {
           headers: {
             Authorization: `Bearer ${token}`,

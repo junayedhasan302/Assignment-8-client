@@ -128,6 +128,7 @@ export default function CreateEventPage() {
     try {
       setLoading(true);
 
+      // JWT token niye backend e event pathano
       const token = await getAuthToken();
       if (!token) {
         throw new Error(

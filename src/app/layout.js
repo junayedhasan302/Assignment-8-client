@@ -30,6 +30,7 @@ export const metadata = {
   },
 };
 
+// Hydration flash bondho korte theme age set kora
 const themeInitScript = `
   (function() {
     try {

@@ -67,17 +67,17 @@ export const heroContent = {
   },
   stats: [
     {
-      value: "1,450+",
+      value: "1,111+",
       label: "Active Volunteers",
       icon: "users",
     },
     {
-      value: "180+",
+      value: "110+",
       label: "Events Completed",
       icon: "calendar",
     },
     {
-      value: "24,000+",
+      value: "11,000+",
       label: "Lives Impacted",
       icon: "heart",
     },

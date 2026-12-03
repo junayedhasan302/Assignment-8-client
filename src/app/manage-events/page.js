@@ -86,7 +86,8 @@ export default function ManageEventsPage() {
           );
         }
 
-        const response = await fetch(`${API_URL}/my-events`, {
+        // Creator er sob event token diye ana
+      const response = await fetch(`${API_URL}/my-events`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

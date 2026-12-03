@@ -18,6 +18,7 @@ export default function JoinEventButton({ eventId, creatorEmail }) {
   const userEmail = session?.user?.email;
   const isCreator = Boolean(userEmail && userEmail === creatorEmail);
 
+  // User ei event e join korse kina check
   useEffect(() => {
     const checkJoinedStatus = async () => {
       if (isPending) return;
