@@ -1,66 +1,46 @@
-import Link from "next/link";
+"use client";
 
-const events = [
-  {
-    id: "1",
-    title: "Community Clean-up Drive",
-    type: "Environment",
-    location: "Dhaka, Bangladesh",
-    date: "December 15, 2026",
-    image:
-      "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=800&q=85",
-  },
-  {
-    id: "2",
-    title: "Winter Clothes Distribution",
-    type: "Donation",
-    location: "Mirpur, Dhaka",
-    date: "December 18, 2026",
-    image:
-      "https://images.unsplash.com/photo-1489493512598-d08130f49bea?w=800&q=85",
-  },
-  {
-    id: "3",
-    title: "Free Education for Children",
-    type: "Education",
-    location: "Uttara, Dhaka",
-    date: "December 20, 2026",
-    image:
-      "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=85",
-  },
-  {
-    id: "4",
-    title: "Tree Plantation Campaign",
-    type: "Environment",
-    location: "Savar, Dhaka",
-    date: "December 22, 2026",
-    image:
-      "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=85",
-  },
-  {
-    id: "5",
-    title: "Blood Donation Campaign",
-    type: "Healthcare",
-    location: "Dhanmondi, Dhaka",
-    date: "December 25, 2026",
-    image:
-      "https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=800&q=85",
-  },
-  {
-    id: "6",
-    title: "Food Distribution Program",
-    type: "Donation",
-    location: "Old Dhaka, Bangladesh",
-    date: "December 28, 2026",
-    image:
-      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=85",
-  },
-];
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
+import { API_URL } from "@/lib/api";
+import { formatEventDate } from "@/lib/date";
+import { EventGridSkeleton } from "@/components/shared/Skeletons";
 
 export default function UpcomingEvents() {
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        // Backend MongoDB .limit(6) diye 6ta upcoming event ana
+        const response = await fetch(`${API_URL}/events?limit=6`, {
+          cache: "no-store",
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch events");
+        }
+
+        const data = await response.json();
+        setEvents(data);
+      } catch (err) {
+        console.error("Homepage events error:", err);
+        setError("Unable to load upcoming events right now.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchEvents();
+  }, []);
+
   return (
     <section className="bg-[#F7F5F0] px-5 py-20 dark:bg-[#101D32] sm:px-8">
       <div className="mx-auto max-w-7xl">
+        {/* Heading */}
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <span className="text-sm font-bold uppercase tracking-widest text-[#347C68]">
@@ -79,48 +59,82 @@ export default function UpcomingEvents() {
 
           <Link
             href="/upcoming-events"
-            className="text-sm font-bold text-[#B94B55] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#B94B55] hover:underline"
           >
-            View All Events →
+            View All Events
+            <ArrowRight size={16} />
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {events.map((event) => (
-            <article
-              key={event.id}
-              className="overflow-hidden rounded-2xl border border-[#E6E1D8] bg-white transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-[#344966] dark:bg-[#203653]"
-            >
-              <img
-                src={event.image}
-                alt={event.title}
-                className="h-52 w-full object-cover"
-              />
+        {/* Loading Skeleton */}
+        {loading && <EventGridSkeleton count={6} />}
 
-              <div className="p-6">
-                <span className="rounded-full bg-[#347C68]/10 px-3 py-1 text-xs font-bold text-[#347C68]">
-                  {event.type}
-                </span>
+        {/* Error State */}
+        {!loading && error && (
+          <p className="py-16 text-center text-sm font-medium text-[#B94B55]">
+            {error}
+          </p>
+        )}
 
-                <h3 className="mt-4 text-lg font-bold text-[#172B4D] dark:text-white">
-                  {event.title}
-                </h3>
+        {/* Event Cards */}
+        {!loading && !error && events.length > 0 && (
+          <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {events.map((event) => (
+              <article
+                key={event._id}
+                className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E1D8] bg-white transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:border-[#344966] dark:bg-[#203653]"
+              >
+                <img
+                  src={event.thumbnail}
+                  alt={event.title}
+                  className="h-52 w-full object-cover"
+                />
 
-                <div className="mt-4 space-y-2 text-sm text-[#667085] dark:text-[#B8C4D6]">
-                  <p>📍 {event.location}</p>
-                  <p>📅 {event.date}</p>
+                <div className="flex flex-1 flex-col p-6">
+                  <span className="w-fit rounded-full bg-[#347C68]/10 px-3 py-1 text-xs font-bold text-[#347C68] dark:text-[#6EC7AE]">
+                    {event.category}
+                  </span>
+
+                  <h3 className="mt-4 text-lg font-bold text-[#172B4D] dark:text-white">
+                    {event.title}
+                  </h3>
+
+                  <div className="mt-4 space-y-2 text-sm text-[#667085] dark:text-[#B8C4D6]">
+                    <p className="flex items-center gap-2">
+                      <MapPin size={16} className="shrink-0 text-[#347C68]" />
+                      <span className="truncate">{event.location}</span>
+                    </p>
+
+                    <p className="flex items-center gap-2">
+                      <CalendarDays
+                        size={16}
+                        className="shrink-0 text-[#B94B55]"
+                      />
+                      {formatEventDate(event.date)}
+                    </p>
+                  </div>
+
+                  <div className="mt-auto pt-6">
+                    <Link
+                      href={`/events/${event._id}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-[#B94B55] hover:underline"
+                    >
+                      View Details
+                      <ArrowRight size={15} />
+                    </Link>
+                  </div>
                 </div>
+              </article>
+            ))}
+          </div>
+        )}
 
-                <Link
-                  href={`/events/${event.id}`}
-                  className="mt-6 inline-block text-sm font-bold text-[#B94B55] hover:underline"
-                >
-                  View Details →
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+        {/* Empty State */}
+        {!loading && !error && events.length === 0 && (
+          <p className="py-16 text-center text-[#667085] dark:text-[#B8C4D6]">
+            No upcoming events available right now.
+          </p>
+        )}
       </div>
     </section>
   );
