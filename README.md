@@ -1,71 +1,93 @@
-# Pashe Daran — Social Development Events Platform
+# Pashe Daran — Social Development Events Platform (Client)
 
 **Tagline:** একসাথে, মানুষের পাশে। | Stand Together
 
-Pashe Daran is a community-driven social development events platform where people can discover upcoming volunteer initiatives, organize their own events, and join hands to make a positive impact.
+**Pashe Daran** is a community-driven social development events platform built with Next.js (App Router) where users can discover, create, manage, join, and track local social service events.
 
-**Live Site URL:** _Pending deployment_
+- **Live Site URL:** _Pending Deployment_
+- **Client Repository:** https://github.com/junayedhasan302/Assignment-8-client
+- **Server Repository:** https://github.com/junayedhasan302/Assignment-8-server
 
-## Main Features
+---
 
-- **Upcoming Events Discovery:** Browse upcoming community events filtered by category, sorted chronologically with past events automatically excluded.
-- **Event Creation & Management:** Authenticated users can create, edit, and delete their own events with full frontend and backend validation.
-- **Join & Leave Events:** Users can join or leave events created by others, with strict backend authorization preventing duplicate joins or self-joining.
-- **Authentication & JWT Security:** Powered by Better Auth (Email/Password + Google OAuth support) with JWKS-verified JWT tokens protecting private APIs.
-- **Light & Dark Theme:** Persistent system-wide light/dark mode toggle without hydration flashing.
-- **Profile Management & Loading Skeletons:** Authenticated users can update their display name, profile photo, and password, with skeleton loading states across pages.
+## Key Features
 
-## Technologies Used
+- **Upcoming Events Discovery & Filtering:** Browse upcoming community events sorted chronologically by nearest date, filter by category, and automatically exclude past events based on Bangladesh time (`Asia/Dhaka`).
+- **Home Page Dynamic Showcase:** Features a rotating community-service hero banner (updates every 10 seconds and on refresh), static impact statistics, platform features, **6 nearest upcoming events** fetched via MongoDB `.limit(6)`, an impact photo gallery, and a real MongoDB-backed newsletter subscription section.
+- **Authentication & Route Protection:** Powered by **Better Auth** with Email/Password registration & login, Google OAuth social login, session persistence across private route reloads, and automatic redirects for authenticated/unauthenticated states.
+- **JWT-Protected Event Management:** Authenticated users can create events (future dates only), join or leave other users' events, view their joined events sorted by date, and edit or delete only their own created events with confirmation modals.
+- **Full-System Light & Dark Theme Toggle:** Persistent light/dark mode switch across all pages, cards, modals, and navigation without hydration flashing.
+- **Form Validation & Toast Notifications:** Client- and server-side validation on Registration, Login, Create Event, Update Event, Profile Update, and Newsletter forms with accessible toast notifications (zero browser `alert()`).
+- **Optional Features Implemented:**
+  - **Profile View & Update:** Authenticated users can view their profile, update their display name and profile picture, and change their password.
+  - **Loading Skeletons:** Content-matching skeleton loaders across Home, Upcoming Events, Event Details, Create Event, Manage Events, Joined Events, and Profile pages.
 
-- **Frontend:** Next.js 16 (App Router), React 19, Tailwind CSS v4, Lucide React
-- **Backend:** Express.js 5, Node.js
-- **Database:** MongoDB
-- **Authentication & Security:** Better Auth, `@better-auth/mongo-adapter`, `jose` (JWKS JWT verification)
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, JavaScript)
+- **UI & Styling:** React 19, Tailwind CSS v4, Lucide React icons, Plus Jakarta Sans & Hind Siliguri fonts
+- **Authentication Client:** Better Auth (`better-auth/react`, `jwtClient` plugin)
+- **Backend & Database:** Express.js 5 + MongoDB (via `server-side`)
+
+---
 
 ## Project Structure
 
 ```text
-Assignment-8/
-├── client-side/
-│   ├── public/images/
-│   └── src/
-│       ├── app/                # Next.js App Router pages
-│       ├── components/         # Shared, home, and event components
-│       └── lib/                # API config, auth client, date helpers
-└── server-side/
-    ├── middlewares/            # JWT verification middleware
-    ├── auth.js                 # Better Auth configuration
-    ├── db.js                   # MongoDB client & database instance
-    └── index.js                # Express API routes & server startup
+client-side/
+├── public/images/                # Brand logos & favicon
+└── src/
+    ├── app/
+    │   ├── create-event/         # Private: Create new event form
+    │   ├── events/[id]/          # Public: Event details & loading skeleton
+    │   ├── joined-events/        # Private: User's joined events & leave modal
+    │   ├── login/                # Public: Email/password & Google sign-in
+    │   ├── manage-events/        # Private: Edit & delete own events
+    │   ├── profile/              # Private: View/update profile & password
+    │   ├── register/             # Public: Registration with password rules
+    │   ├── upcoming-events/      # Public: All upcoming events + category filter
+    │   ├── globals.css
+    │   ├── layout.js             # Root layout, fonts, theme init, ToastProvider
+    │   └── page.js               # Home page (dynamic hero + sections)
+    ├── components/
+    │   ├── events/               # JoinEventButton
+    │   ├── home/                 # Hero, HeroImageSlider, JoinCommunityButton, Features, UpcomingEvents, ImpactGallery, Newsletter
+    │   └── shared/               # Navbar, Footer, ToastProvider, Skeletons
+    ├── data/
+    │   └── homeData.js           # Hero images, stats, gallery & developer links
+    └── lib/
+        ├── api.js                # Centralized NEXT_PUBLIC_API_URL & categories
+        ├── auth-client.js        # Better Auth client & JWT token helper
+        └── date.js               # Asia/Dhaka date validation & formatting
 ```
+
+---
 
 ## Environment Variables
 
-### Frontend (`client-side/.env.local`)
-See `client-side/.env.example`:
-- `NEXT_PUBLIC_API_URL` — Backend API base URL (default: `http://localhost:5000`)
+Create `client-side/.env.local` using `client-side/.env.example`:
 
-### Backend (`server-side/.env`)
-See `server-side/.env.example`:
-- `PORT` — Server port (default: `5000`)
-- `MONGODB_URI` — MongoDB connection string
-- `BETTER_AUTH_SECRET` — Secret key for Better Auth
-- `BETTER_AUTH_URL` — Backend base URL (`http://localhost:5000`)
-- `CLIENT_URL` — Frontend origin for CORS and trustedOrigins (`http://localhost:3000`)
-- `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` — Optional Google OAuth credentials
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+NEXT_PUBLIC_PORTFOLIO_URL=https://junayed-hasan.vercel.app/
+```
+
+---
 
 ## Installation & Running Locally
 
-### 1. Run the Backend
+### 1. Start the Backend (`server-side`)
 ```bash
 cd server-side
 npm install
 cp .env.example .env
-# Fill in your MongoDB URI and Better Auth secret in .env
+# Add your MongoDB URI, Better Auth secret, and optional Google OAuth credentials
 npm run dev
 ```
 
-### 2. Run the Frontend
+### 2. Start the Frontend (`client-side`)
 ```bash
 cd client-side
 npm install
@@ -74,3 +96,20 @@ npm run dev
 ```
 
 Open `http://localhost:3000` in your browser.
+
+---
+
+## Available Scripts
+
+- `npm run dev` — Run Next.js development server
+- `npm run build` — Build optimized production bundle
+- `npm run start` — Start production server
+- `npm run lint` — Run ESLint checks
+
+---
+
+## Developer
+
+- **GitHub:** https://github.com/junayedhasan302
+- **Portfolio:** https://junayed-hasan.vercel.app/
+- **X:** https://x.com/junayed_jh
