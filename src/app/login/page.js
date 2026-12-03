@@ -93,7 +93,8 @@ export default function LoginPage() {
     try {
       const result = await signIn.social({
         provider: "google",
-        callbackURL: "/",
+        callbackURL: `${window.location.origin}/`,
+        errorCallbackURL: `${window.location.origin}/login`,
       });
 
       if (result?.error) {
@@ -112,15 +113,15 @@ export default function LoginPage() {
 
   if (isPending || session?.user) {
     return (
-      <main className="flex min-h-[80vh] items-center justify-center bg-[#F7F5F0] dark:bg-[#101D32]">
+      <main className="flex min-h-[80vh] items-center justify-center bg-[#F7F5F0] dark:bg-[#12161F]">
         <LoaderCircle className="animate-spin text-[#347C68]" size={30} />
       </main>
     );
   }
 
   return (
-    <main className="flex min-h-[80vh] items-center justify-center bg-[#F7F5F0] px-5 py-16 dark:bg-[#101D32]">
-      <div className="w-full max-w-md rounded-3xl border border-[#E6E1D8] bg-white p-8 shadow-sm dark:border-[#344966] dark:bg-[#203653] sm:p-10">
+    <main className="flex min-h-[80vh] items-center justify-center bg-[#F7F5F0] px-5 py-16 dark:bg-[#12161F]">
+      <div className="w-full max-w-md rounded-3xl border border-[#E6E1D8] bg-white p-8 shadow-sm dark:border-[#2E3A4E] dark:bg-[#19202C] sm:p-10">
         {/* Light and Dark Logo */}
         <Link href="/" className="mb-7 flex items-center justify-center">
           <img
@@ -146,7 +147,7 @@ export default function LoginPage() {
             Sign In to Pashe Daran
           </h1>
 
-          <p className="mt-3 text-sm leading-6 text-[#667085] dark:text-[#B8C4D6]">
+          <p className="mt-3 text-sm leading-6 text-[#667085] dark:text-[#CBD5E1]">
             Sign in to discover events and make a difference together.
           </p>
         </div>
@@ -176,7 +177,7 @@ export default function LoginPage() {
               }}
               required
               autoComplete="email"
-              className="w-full rounded-lg border border-[#E6E1D8] bg-[#F7F5F0] px-4 py-3 text-sm text-[#172B4D] outline-none transition focus:border-[#347C68] dark:border-[#344966] dark:bg-[#172B4D] dark:text-white"
+              className="w-full rounded-lg border border-[#E6E1D8] bg-[#F7F5F0] px-4 py-3 text-sm text-[#172B4D] outline-none transition focus:border-[#347C68] dark:border-[#2E3A4E] dark:bg-[#222B3B] dark:text-white"
             />
             {fieldErrors.email && (
               <p className="mt-1.5 text-xs font-medium text-[#B94B55]">
@@ -209,7 +210,7 @@ export default function LoginPage() {
                 }}
                 required
                 autoComplete="current-password"
-                className="w-full rounded-lg border border-[#E6E1D8] bg-[#F7F5F0] px-4 py-3 pr-12 text-sm text-[#172B4D] outline-none transition focus:border-[#347C68] dark:border-[#344966] dark:bg-[#172B4D] dark:text-white"
+                className="w-full rounded-lg border border-[#E6E1D8] bg-[#F7F5F0] px-4 py-3 pr-12 text-sm text-[#172B4D] outline-none transition focus:border-[#347C68] dark:border-[#2E3A4E] dark:bg-[#222B3B] dark:text-white"
               />
 
               <button
@@ -269,7 +270,7 @@ export default function LoginPage() {
           type="button"
           onClick={handleGoogleLogin}
           disabled={loading}
-          className="flex w-full items-center justify-center gap-3 rounded-lg border border-[#E6E1D8] bg-white py-3 text-sm font-bold text-[#172B4D] transition hover:bg-[#F7F5F0] disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#344966] dark:bg-[#172B4D] dark:text-white dark:hover:bg-[#243D63]"
+          className="flex w-full items-center justify-center gap-3 rounded-lg border border-[#E6E1D8] bg-white py-3 text-sm font-bold text-[#172B4D] transition hover:bg-[#F7F5F0] disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#2E3A4E] dark:bg-[#222B3B] dark:text-white dark:hover:bg-[#243D63]"
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
             <path
@@ -293,7 +294,7 @@ export default function LoginPage() {
         </button>
 
         {/* Register Link */}
-        <p className="mt-8 text-center text-sm text-[#667085] dark:text-[#B8C4D6]">
+        <p className="mt-8 text-center text-sm text-[#667085] dark:text-[#CBD5E1]">
           Don&apos;t have an account?{" "}
           <Link
             href="/register"
