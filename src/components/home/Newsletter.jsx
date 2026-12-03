@@ -1,4 +1,3 @@
-
 export default function Newsletter() {
   return (
     <section className="bg-[#F7F5F0] px-5 py-20 dark:bg-[#101D32] sm:px-8">
@@ -16,23 +15,27 @@ export default function Newsletter() {
           opportunities to make a positive impact.
         </p>
 
-        <form className="mx-auto mt-9 flex max-w-xl flex-col gap-3 sm:flex-row">
+        <div className="mx-auto mt-9 flex max-w-xl flex-col gap-3 sm:flex-row">
           <input
             type="email"
+            aria-label="Email address for newsletter preview"
             placeholder="Enter your email address"
             className="min-w-0 flex-1 rounded-lg border border-white/20 bg-white px-5 py-3.5 text-sm text-[#172B4D] outline-none placeholder:text-[#98A2B3] focus:border-[#D6AD55]"
           />
 
           <button
             type="button"
-            className="rounded-lg bg-[#B94B55] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#a63e48]"
+            disabled
+            title="Newsletter subscription is not active yet"
+            className="cursor-not-allowed rounded-lg bg-[#B94B55] px-7 py-3.5 text-sm font-bold text-white opacity-90"
           >
             Subscribe
           </button>
-        </form>
+        </div>
 
         <p className="mt-5 text-xs text-[#B8C4D6]">
-          Together, we can make every action count.
+          Together, we can make every action count. (Visual preview — newsletter
+          delivery is not active yet.)
         </p>
       </div>
     </section>

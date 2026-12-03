@@ -1,8 +1,9 @@
-
 import { Manrope, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
+import { ToastProvider } from "@/components/shared/ToastProvider";
+
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
@@ -27,6 +28,19 @@ export const metadata = {
   },
 };
 
+const themeInitScript = `
+  (function() {
+    try {
+      var theme = localStorage.getItem("pashe-daran-theme");
+      if (theme === "dark") {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    } catch (e) {}
+  })();
+`;
+
 export default function RootLayout({ children }) {
   return (
     <html
@@ -34,13 +48,15 @@ export default function RootLayout({ children }) {
       className={`${manrope.variable} ${hindSiliguri.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
-        <Navbar />
-
-        <main className="flex-1">
-          {children}
-        </main>
-        <Footer />
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-full flex flex-col bg-[#F7F5F0] text-[#172B4D] dark:bg-[#101D32] dark:text-[#F7F5F0]">
+        <ToastProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </ToastProvider>
       </body>
     </html>
   );
