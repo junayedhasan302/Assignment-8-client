@@ -1,67 +1,110 @@
 import Link from "next/link";
+import {
+  ArrowRight,
+  CalendarCheck,
+  HeartHandshake,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+import { heroContent } from "@/data/homeData";
+import JoinCommunityButton from "@/components/home/JoinCommunityButton";
+import HeroImageSlider from "@/components/home/HeroImageSlider";
 
-export default function Hero() {
+const statIcons = {
+  users: Users,
+  calendar: CalendarCheck,
+  heart: HeartHandshake,
+  shield: ShieldCheck,
+};
+
+export default function Hero({ initialImageIndex = 0 }) {
   return (
-    <section className="bg-[#F7F5F0] dark:bg-[#101D32]">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 md:py-24 lg:px-10">
-        {/* Hero Content */}
-        <div>
-          <span className="inline-block rounded-full bg-[#347C68]/10 px-4 py-2 text-sm font-semibold text-[#347C68]">
-            Together for a Better Tomorrow
-          </span>
+    <section className="bg-[#F7F5F0] dark:bg-[#12161F]">
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 md:py-20 lg:px-10">
+        <div className="grid items-center gap-12 md:grid-cols-2">
+          {/* Hero Content */}
+          <div>
+            <span className="inline-block rounded-full bg-[#347C68]/10 px-4 py-2 text-sm font-semibold text-[#347C68] dark:text-[#6EC7AE]">
+              {heroContent.badge}
+            </span>
 
-          <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-[#172B4D] dark:text-[#F7F5F0] sm:text-5xl lg:text-6xl">
-            Small Actions,
-            <span className="block text-[#B94B55]">Big Differences.</span>
-          </h1>
+            <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-[#172B4D] dark:text-[#F8FAFC] sm:text-5xl lg:text-6xl">
+              {heroContent.title}
+              <span className="block text-[#B94B55] dark:text-[#F28B94]">
+                {heroContent.highlight}
+              </span>
+            </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-8 text-[#667085] dark:text-[#B8C4D6]">
-            Every helping hand makes a difference. Discover meaningful community
-            events, connect with people, and take action to build a better world
-            together.
-          </p>
+            <p className="mt-5 max-w-xl text-base leading-8 text-[#667085] dark:text-[#CBD5E1]">
+              {heroContent.description}
+            </p>
 
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href="/upcoming-events"
-              className="rounded-lg bg-[#B94B55] px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#a63e48]"
-            >
-              Explore Events
-            </Link>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/upcoming-events"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#B94B55] px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#a63e48]"
+              >
+                Explore Events
+                <ArrowRight size={16} />
+              </Link>
 
-            <Link
-              href="/register"
-              className="rounded-lg border border-[#172B4D] px-7 py-3.5 text-sm font-bold text-[#172B4D] transition hover:bg-[#172B4D] hover:text-white dark:border-[#D6AD55] dark:text-[#D6AD55] dark:hover:bg-[#D6AD55] dark:hover:text-[#172B4D]"
-            >
-              Join Our Community
-            </Link>
+              <JoinCommunityButton />
+            </div>
+
+            <p className="mt-6 text-sm font-medium text-[#667085] dark:text-[#CBD5E1]">
+              {heroContent.tagline}
+            </p>
           </div>
 
-          <p className="mt-8 text-sm font-medium text-[#667085] dark:text-[#B8C4D6]">
-            Be the reason someone smiles today.
-          </p>
+          {/* Hero Image */}
+          <div className="relative">
+            <div className="absolute -inset-4 rounded-3xl bg-[#D6AD55]/20 blur-2xl" />
+
+            <div className="relative overflow-hidden rounded-3xl border border-[#E6E1D8] dark:border-[#2E3A4E]">
+              <HeroImageSlider
+                images={heroContent.images}
+                initialIndex={initialImageIndex}
+              />
+            </div>
+
+            <div className="absolute -bottom-5 -left-3 rounded-2xl border border-[#E6E1D8] bg-white px-5 py-4 shadow-xl dark:border-[#2E3A4E] dark:bg-[#19202C] sm:-left-6">
+              <p className="text-sm font-bold text-[#172B4D] dark:text-white">
+                {heroContent.floatingCard.title}
+              </p>
+              <p className="mt-1 text-xs text-[#667085] dark:text-[#CBD5E1]">
+                {heroContent.floatingCard.subtitle}
+              </p>
+            </div>
+          </div>
         </div>
 
-        {/* Hero Image */}
-        <div className="relative">
-          <div className="absolute -inset-4 rounded-3xl bg-[#D6AD55]/20 blur-2xl" />
+        <p className="mt-8 text-right text-[11px] text-[#667085] dark:text-[#94A3B8]">
+          {heroContent.photoCredit}
+        </p>
 
-          <div className="relative overflow-hidden rounded-3xl">
-            <img
-              src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1000&q=85"
-              alt="Volunteers working together to help their community"
-              className="h-[350px] w-full object-cover sm:h-[450px]"
-            />
-          </div>
-
-          <div className="absolute -bottom-5 -left-3 rounded-2xl bg-white px-5 py-4 shadow-xl dark:bg-[#203653] sm:-left-6">
-            <p className="text-sm font-bold text-[#172B4D] dark:text-white">
-              Together, We Can
-            </p>
-            <p className="mt-1 text-xs text-[#667085] dark:text-[#B8C4D6]">
-              Make a positive impact
-            </p>
-          </div>
+        {/* Static Community Impact Stats */}
+        <div className="mt-16 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          {heroContent.stats.map((stat) => {
+            const Icon = statIcons[stat.icon] || Users;
+            return (
+              <div
+                key={stat.label}
+                className="flex items-center gap-4 rounded-2xl border border-[#E6E1D8] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-[#2E3A4E] dark:bg-[#19202C]"
+              >
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#347C68]/10 text-[#347C68] dark:text-[#6EC7AE]">
+                  <Icon size={22} />
+                </div>
+                <div>
+                  <p className="text-2xl font-extrabold text-[#172B4D] dark:text-white">
+                    {stat.value}
+                  </p>
+                  <p className="text-xs font-semibold text-[#667085] dark:text-[#CBD5E1]">
+                    {stat.label}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
