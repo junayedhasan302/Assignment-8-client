@@ -7,6 +7,7 @@ import { formatEventDate } from "@/lib/date";
 
 async function getEvent(id) {
   try {
+    // Cache chara prottek bar fresh event ana
     const response = await fetch(`${API_URL}/events/${id}`, {
       cache: "no-store",
     });

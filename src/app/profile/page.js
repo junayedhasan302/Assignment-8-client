@@ -29,6 +29,7 @@ export default function ProfilePage() {
 
   const [editedName, setEditedName] = useState(null);
   const [editedPhotoURL, setEditedPhotoURL] = useState(null);
+  // User edit na korle session value fallback hobe
   const name = editedName ?? user?.name ?? "";
   const photoURL = editedPhotoURL ?? user?.image ?? "";
   const [profileImageError, setProfileImageError] = useState(false);

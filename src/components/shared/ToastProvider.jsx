@@ -17,6 +17,7 @@ export function ToastProvider({ children }) {
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       setToasts((prev) => [...prev, { id, message, type }]);
 
+      // 4 second por toast nijei remove hoye jabe
       setTimeout(() => {
         removeToast(id);
       }, 4000);

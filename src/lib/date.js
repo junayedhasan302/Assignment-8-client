@@ -41,6 +41,7 @@ export function isValidFutureDate(dateStr) {
 export function formatEventDate(dateStr) {
   if (!dateStr) return "Date not available";
 
+  // UTC te parse kore tarikh ekdin pichano atkano
   const match = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (match) {
     const [, year, month, day] = match;
