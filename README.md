@@ -4,7 +4,7 @@
 
 **Pashe Daran** is a community-driven social development events platform built with Next.js (App Router) where users can discover, create, manage, join, and track local social service events.
 
-- **Live Site URL:** _Pending Deployment_
+- **Live Site URL:** https://pashe-daran.vercel.app
 - **Client Repository:** https://github.com/junayedhasan302/Assignment-8-client
 - **Server Repository:** https://github.com/junayedhasan302/Assignment-8-server
 
