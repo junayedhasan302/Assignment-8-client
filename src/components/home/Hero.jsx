@@ -67,7 +67,7 @@ export default function Hero({ initialImageIndex = 0 }) {
               />
             </div>
 
-            <div className="absolute -bottom-5 -left-3 rounded-2xl border border-[#E6E1D8] bg-white px-5 py-4 shadow-xl dark:border-[#2E3A4E] dark:bg-[#19202C] sm:-left-6">
+            <div className="absolute -bottom-5 left-3 rounded-2xl border border-[#E6E1D8] bg-white px-5 py-4 shadow-xl dark:border-[#2E3A4E] dark:bg-[#19202C] sm:-left-6">
               <p className="text-sm font-bold text-[#172B4D] dark:text-white">
                 {heroContent.floatingCard.title}
               </p>
@@ -83,22 +83,22 @@ export default function Hero({ initialImageIndex = 0 }) {
         </p>
 
         {/* Static Community Impact Stats */}
-        <div className="mt-16 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-6 lg:grid-cols-4">
           {heroContent.stats.map((stat) => {
             const Icon = statIcons[stat.icon] || Users;
             return (
               <div
                 key={stat.label}
-                className="flex items-center gap-4 rounded-2xl border border-[#E6E1D8] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-[#2E3A4E] dark:bg-[#19202C]"
+                className="flex min-w-0 flex-col items-start gap-3 rounded-2xl border border-[#E6E1D8] bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-[#2E3A4E] dark:bg-[#19202C] sm:flex-row sm:items-center sm:gap-4 sm:p-5"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#347C68]/10 text-[#347C68] dark:text-[#6EC7AE]">
-                  <Icon size={22} />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#347C68]/10 text-[#347C68] dark:text-[#6EC7AE] sm:h-12 sm:w-12">
+                  <Icon size={20} />
                 </div>
-                <div>
-                  <p className="text-2xl font-extrabold text-[#172B4D] dark:text-white">
+                <div className="min-w-0 w-full">
+                  <p className="text-xl font-extrabold text-[#172B4D] dark:text-white sm:text-2xl">
                     {stat.value}
                   </p>
-                  <p className="text-xs font-semibold text-[#667085] dark:text-[#CBD5E1]">
+                  <p className="break-words text-xs font-semibold leading-snug text-[#667085] dark:text-[#CBD5E1]">
                     {stat.label}
                   </p>
                 </div>
